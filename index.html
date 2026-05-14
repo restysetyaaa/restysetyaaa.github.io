@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resty Setya Indrayani – Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #080c10;
+        --surface: #0f1519;
+        --surface2: #161d23;
+        --border: #1e2a33;
+        --border2: #253240;
+        --text: #dde8f0;
+        --muted: #5a7080;
+        --accent: #38bdf8;
+        --accent2: #22d3a0;
+        --accent-db: #38bdf8;
+        --accent-qa: #22d3a0;
+        --accent-fe: #fbbf24;
+        --accent-mo: #c084fc;
+        --accent-de: #f87171;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Syne", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.6;
+      }
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(var(--border) 1px, transparent 1px),
+          linear-gradient(90deg, var(--border) 1px, transparent 1px);
+        background-size: 48px 48px;
+        opacity: 0.25;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 40px;
+        height: 60px;
+        background: rgba(8, 12, 16, 0.88);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-logo {
+        font-family: "Space Mono", monospace;
+        font-size: 14px;
+        color: var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-family: "Space Mono", monospace;
+        font-size: 12px;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .hero {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 100px 40px 60px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .hero-eyebrow {
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        color: var(--accent2);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .hero-eyebrow::before {
+        content: "";
+        display: inline-block;
+        width: 24px;
+        height: 1px;
+        background: var(--accent2);
+      }
+      .hero-name {
+        font-size: clamp(48px, 8vw, 88px);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -2px;
+        margin-bottom: 12px;
+      }
+      .hero-name .highlight {
+        color: transparent;
+        -webkit-text-stroke: 1.5px var(--accent);
+      }
+      .hero-tagline {
+        font-family: "Space Mono", monospace;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 40px;
+        line-height: 2;
+      }
+      .hero-tagline span {
+        border-radius: 4px;
+        padding: 2px 10px;
+        margin: 0 4px;
+        border: 1px solid;
+      }
+      .hero-tagline span.de {
+        color: var(--accent-de);
+        border-color: #f8717122;
+        background: #f8717108;
+      }
+      .hero-tagline span.db {
+        color: var(--accent-db);
+        border-color: #38bdf822;
+        background: #38bdf808;
+      }
+      .hero-tagline span.qa {
+        color: var(--accent-qa);
+        border-color: #22d3a022;
+        background: #22d3a008;
+      }
+      .hero-desc {
+        max-width: 560px;
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.8;
+        margin-bottom: 48px;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        font-family: "Space Mono", monospace;
+        font-size: 12px;
+        padding: 12px 24px;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: all 0.2s;
+        cursor: pointer;
+        letter-spacing: 0.5px;
+        border: none;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #080c10;
+        font-weight: 700;
+        border: 1px solid var(--accent);
+      }
+      .btn-primary:hover {
+        opacity: 0.85;
+        transform: translateY(-1px);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--border2);
+      }
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-1px);
+      }
+      .hero-scroll {
+        position: absolute;
+        bottom: 40px;
+        left: 40px;
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        color: var(--muted);
+        letter-spacing: 2px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .hero-scroll::after {
+        content: "";
+        width: 48px;
+        height: 1px;
+        background: var(--muted);
+        animation: scrollLine 2s ease-in-out infinite;
+      }
+      @keyframes scrollLine {
+        0%,
+        100% {
+          opacity: 0.3;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      section {
+        position: relative;
+        z-index: 1;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 80px 40px;
+      }
+      .section-label {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        color: var(--accent);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .section-title {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 40px;
+        letter-spacing: -1px;
+      }
+      .divider {
+        position: relative;
+        z-index: 1;
+        max-width: 900px;
+        margin: 0 auto;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      .about-text {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.9;
+      }
+      .about-text strong {
+        color: var(--text);
+      }
+      .about-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 20px;
+      }
+      .stat-num {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--accent);
+        letter-spacing: -1px;
+        margin-bottom: 4px;
+      }
+      .stat-label {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        color: var(--muted);
+        letter-spacing: 1px;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+      }
+      .skill-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 20px;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .skill-card:hover {
+        transform: translateY(-2px);
+      }
+      .skill-card.de:hover {
+        border-color: var(--accent-de);
+      }
+      .skill-card.db:hover {
+        border-color: var(--accent-db);
+      }
+      .skill-card.qa:hover {
+        border-color: var(--accent-qa);
+      }
+      .skill-card.fe:hover {
+        border-color: var(--accent-fe);
+      }
+      .skill-card.mo:hover {
+        border-color: var(--accent-mo);
+      }
+      .skill-card-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .skill-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .de .skill-dot {
+        background: var(--accent-de);
+      }
+      .db .skill-dot {
+        background: var(--accent-db);
+      }
+      .qa .skill-dot {
+        background: var(--accent-qa);
+      }
+      .fe .skill-dot {
+        background: var(--accent-fe);
+      }
+      .mo .skill-dot {
+        background: var(--accent-mo);
+      }
+      .skill-card-title {
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: var(--text);
+      }
+      .skill-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .skill-tag {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        padding: 3px 8px;
+        border-radius: 4px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        color: var(--muted);
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+      }
+      .project-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        transition: all 0.25s;
+        position: relative;
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+      }
+      .project-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .project-card.de::before {
+        background: var(--accent-de);
+      }
+      .project-card.db::before {
+        background: var(--accent-db);
+      }
+      .project-card.qa::before {
+        background: var(--accent-qa);
+      }
+      .project-card.fe::before {
+        background: var(--accent-fe);
+      }
+      .project-card.mo::before {
+        background: var(--accent-mo);
+      }
+      .project-card:hover {
+        border-color: var(--border2);
+        transform: translateY(-3px);
+      }
+      .project-card:hover::before {
+        opacity: 1;
+      }
+      .project-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .project-type {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 3px 10px;
+        border-radius: 20px;
+        border: 1px solid;
+      }
+      .project-card.de .project-type {
+        color: var(--accent-de);
+        border-color: #f8717130;
+        background: #f8717108;
+      }
+      .project-card.db .project-type {
+        color: var(--accent-db);
+        border-color: #38bdf830;
+        background: #38bdf808;
+      }
+      .project-card.qa .project-type {
+        color: var(--accent-qa);
+        border-color: #22d3a030;
+        background: #22d3a008;
+      }
+      .project-card.fe .project-type {
+        color: var(--accent-fe);
+        border-color: #fbbf2430;
+        background: #fbbf2408;
+      }
+      .project-card.mo .project-type {
+        color: var(--accent-mo);
+        border-color: #c084fc30;
+        background: #c084fc08;
+      }
+      .project-year {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .project-name {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.3;
+      }
+      .project-desc {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.7;
+        flex: 1;
+      }
+      .project-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .stack-tag {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        padding: 3px 8px;
+        border-radius: 4px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        color: var(--muted);
+      }
+      .project-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: auto;
+      }
+      .project-link-label {
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: color 0.2s;
+      }
+      .project-card:hover .project-link-label {
+        color: var(--accent);
+      }
+      .project-link-label svg {
+        width: 12px;
+        height: 12px;
+      }
+      .no-link {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        color: var(--border2);
+        font-style: italic;
+      }
+
+      .contact-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 48px;
+        text-align: center;
+      }
+      .contact-title {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 12px;
+        letter-spacing: -1px;
+      }
+      .contact-desc {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 36px;
+        line-height: 1.8;
+      }
+      .contact-links {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .contact-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "Space Mono", monospace;
+        font-size: 12px;
+        color: var(--muted);
+        text-decoration: none;
+        padding: 10px 20px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg);
+        transition: all 0.2s;
+      }
+      .contact-link:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+      .contact-link svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      footer {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        padding: 24px;
+        border-top: 1px solid var(--border);
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      @media (max-width: 640px) {
+        nav {
+          padding: 0 20px;
+        }
+        .hero {
+          padding: 100px 20px 60px;
+        }
+        .hero-name {
+          font-size: 44px;
+          letter-spacing: -1px;
+        }
+        section {
+          padding: 60px 20px;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .contact-box {
+          padding: 32px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <span class="nav-logo">resty.dev</span>
+      <ul class="nav-links">
+        <li><a href="#about">about</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-eyebrow">Open for KP / Magang · 2026</div>
+      <h1 class="hero-name">
+        Resty<br /><span class="highlight">Indrayani</span>
+      </h1>
+      <p class="hero-tagline">
+        <span class="de">Data Engineer</span>
+        <span class="db">Database Admin</span>
+        <span class="qa">QA Engineer</span>
+      </p>
+      <p class="hero-desc">
+        Mahasiswa D3 Teknik Informatika PENS · Semester 4.<br />
+        Fokus di pengolahan data, SQL & database, validasi kualitas data,<br />dan
+        pengembangan aplikasi berbasis data.
+      </p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#projects">Lihat Projects</a>
+        <a
+          class="btn btn-ghost"
+          href="https://github.com/restysetyaaa"
+          target="_blank"
+          >GitHub →</a
+        >
+        <a class="btn btn-ghost" href="mailto:restystudy@gmail.com">Contact</a>
+      </div>
+      <div class="hero-scroll">scroll</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ABOUT -->
+    <section id="about" class="fade-in">
+      <div class="section-label">// 01 about</div>
+      <div class="section-title">Sedikit tentang aku</div>
+      <div class="about-grid">
+        <p class="about-text">
+          Aku Resty, mahasiswa aktif semester 4 di
+          <strong>Politeknik Elektronika Negeri Surabaya (PENS)</strong>, D3
+          Teknik Informatika.<br /><br />
+          Aku tertarik di bidang <strong>Data Engineering</strong> dan
+          <strong>Database Administration</strong> — suka banget mengolah data
+          jadi sesuatu yang bermakna, mulai dari desain skema, query SQL untuk
+          insight, sampai memastikan kualitas data lewat validasi dan
+          pengujian.<br /><br />
+          Terbiasa kerja kolaboratif dalam tim Agile, terbuka terhadap feedback,
+          dan selalu antusias belajar hal baru.
+        </p>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-num">6+</div>
+            <div class="stat-label">PROJECTS</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">4</div>
+            <div class="stat-label">SEMESTER</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">SQL</div>
+            <div class="stat-label">ADVANCED</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">GROWTH MINDSET</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- SKILLS -->
+    <section id="skills" class="fade-in">
+      <div class="section-label">// 02 skills</div>
+      <div class="section-title">Yang bisa aku kerjakan</div>
+      <div class="skills-grid">
+        <div class="skill-card de">
+          <div class="skill-card-head">
+            <div class="skill-dot"></div>
+            <span class="skill-card-title">DATA & SQL</span>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">PostgreSQL</span
+            ><span class="skill-tag">MySQL</span>
+            <span class="skill-tag">DDL / DML</span
+            ><span class="skill-tag">SQL JOIN/VIEW</span>
+            <span class="skill-tag">Query Optimization</span
+            ><span class="skill-tag">Data Validation</span>
+            <span class="skill-tag">Reporting & Insight</span>
+          </div>
+        </div>
+        <div class="skill-card db">
+          <div class="skill-card-head">
+            <div class="skill-dot"></div>
+            <span class="skill-card-title">DATABASE</span>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">ERD & DFD</span
+            ><span class="skill-tag">DB Design</span>
+            <span class="skill-tag">RBAC</span
+            ><span class="skill-tag">MongoDB</span>
+            <span class="skill-tag">Backup & Restore</span>
+          </div>
+        </div>
+        <div class="skill-card qa">
+          <div class="skill-card-head">
+            <div class="skill-dot"></div>
+            <span class="skill-card-title">QA & VALIDASI DATA</span>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Manual Testing</span
+            ><span class="skill-tag">Positive Test</span>
+            <span class="skill-tag">Negative Test</span
+            ><span class="skill-tag">Bug Reporting</span>
+            <span class="skill-tag">Data Quality Check</span
+            ><span class="skill-tag">Agile QA</span>
+          </div>
+        </div>
+        <div class="skill-card fe">
+          <div class="skill-card-head">
+            <div class="skill-dot"></div>
+            <span class="skill-card-title">FRONTEND</span>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">HTML/CSS</span
+            ><span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">React.js</span
+            ><span class="skill-tag">Tailwind</span
+            ><span class="skill-tag">Figma</span>
+          </div>
+        </div>
+        <div class="skill-card mo">
+          <div class="skill-card-head">
+            <div class="skill-dot"></div>
+            <span class="skill-card-title">MOBILE & BACKEND</span>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Flutter</span
+            ><span class="skill-tag">Laravel</span>
+            <span class="skill-tag">PHP</span
+            ><span class="skill-tag">Agile/Scrum</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="fade-in">
+      <div class="section-label">// 03 projects</div>
+      <div class="section-title">Yang pernah aku buat</div>
+      <div class="projects-grid">
+        <!-- Film Korea - DB/DE focus, link ke GitHub repo -->
+        <a
+          class="project-card de"
+          href="https://github.com/restysetyaaa/korean-film-database"
+          target="_blank"
+        >
+          <div class="project-top">
+            <span class="project-type">Data & DB</span
+            ><span class="project-year">2025</span>
+          </div>
+          <div class="project-name">Manajemen Film Korea – Database Design</div>
+          <p class="project-desc">
+            Merancang database dari awal (PostgreSQL), membuat ERD/DFD, menulis
+            query SQL lanjutan untuk laporan data film per genre & rating, serta
+            menerapkan RBAC.
+          </p>
+          <div class="project-stack">
+            <span class="stack-tag">PostgreSQL</span
+            ><span class="stack-tag">ERD/DFD</span
+            ><span class="stack-tag">SQL</span
+            ><span class="stack-tag">RBAC</span>
+          </div>
+          <div class="project-footer">
+            <span class="project-link-label"
+              ><svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                /></svg
+              >Lihat di GitHub</span
+            >
+          </div>
+        </a>
+
+        <!-- QA -->
+        <a
+          class="project-card qa"
+          href="https://github.com/restysetyaaa"
+          target="_blank"
+        >
+          <div class="project-top">
+            <span class="project-type">QA & Data Quality</span
+            ><span class="project-year">2026</span>
+          </div>
+          <div class="project-name">
+            QA & Validasi Data – Aplikasi Mahasiswa
+          </div>
+          <p class="project-desc">
+            Pengujian manual + validasi kualitas data: positive & negative
+            testing, identifikasi bug dan inkonsistensi data, laporan QA
+            terstruktur dalam siklus Agile.
+          </p>
+          <div class="project-stack">
+            <span class="stack-tag">Manual Testing</span
+            ><span class="stack-tag">Data Validation</span
+            ><span class="stack-tag">Bug Report</span
+            ><span class="stack-tag">Scrum</span>
+          </div>
+          <div class="project-footer">
+            <span class="project-link-label"
+              ><svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                /></svg
+              >Lihat di GitHub</span
+            >
+          </div>
+        </a>
+
+        <!-- BudJet - link ke Play Store, ganti URL jika sudah publish -->
+        <a
+          class="project-card mo"
+          href="https://play.google.com/store/apps/details?id=com.budjet.app&pcampaignid=web_share"
+          target="_blank"
+        >
+          <div class="project-top">
+            <span class="project-type">Mobile</span
+            ><span class="project-year">2026</span>
+          </div>
+          <div class="project-name">BudJet – Manajemen Keuangan</div>
+          <p class="project-desc">
+            Aplikasi budgeting mahasiswa dengan Flutter. Rancang algoritma
+            pengolahan data transaksi & budgeting, dikembangkan dalam framework
+            Agile.
+          </p>
+          <div class="project-stack">
+            <span class="stack-tag">Flutter</span
+            ><span class="stack-tag">Agile</span
+            ><span class="stack-tag">Design Thinking</span>
+          </div>
+          <div class="project-footer">
+            <span class="project-link-label">
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+              Lihat di Play Store
+            </span>
+          </div>
+        </a>
+
+        <!-- Kuliner UMKM -->
+        <a
+          class="project-card fe"
+          href="https://restysetyaaa.github.io/nusantara-mart/"
+          target="_blank"
+        >
+          <div class="project-top">
+            <span class="project-type">Frontend</span
+            ><span class="project-year">2026</span>
+          </div>
+          <div class="project-name">
+            Nusantara Mart – Indonesian Marketplace
+          </div>
+          <p class="project-desc">
+            Marketplace online produk Indonesia berbasis di Seoul — menampilkan
+            katalog produk, fitur search & filtering, sistem cart dengan CRUD,
+            dan pengalaman belanja yang responsif.
+          </p>
+          <div class="project-stack">
+            <span class="stack-tag">React.js</span
+            ><span class="stack-tag">JavaScript</span
+            ><span class="stack-tag">HTML/CSS</span>
+          </div>
+          <div class="project-footer">
+            <span class="project-link-label"
+              ><svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                /></svg
+              >Lihat Website</span
+            >
+          </div>
+        </a>
+
+        <!-- Website CRUD Data Pegawai -->
+        <a
+          class="project-card db"
+          href="https://github.com/restysetyaaa/crudProject "
+          target="_blank"
+        >
+          <div class="project-top">
+            <span class="project-type">Backend</span
+            ><span class="project-year">2025</span>
+          </div>
+          <div class="project-name">CRUD Data Pegawai - Full PHP MVC</div>
+          <p class="project-desc">
+            Aplikasi manajemen data pegawai berbasis web menggunakan PHP dengan
+            framework Laravel arsitektur MVC — mencakup fitur CRUD lengkap dan
+            pengelolaan data operasional pegawai.
+          </p>
+          <div class="project-stack">
+            <span class="stack-tag">PHP</span
+            ><span class="stack-tag">MySQL</span
+            ><span class="stack-tag">Laravel</span
+            ><span class="stack-tag">RBAC</span>
+          </div>
+          <div class="project-footer">
+            <span class="project-link-label"
+              ><svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                /></svg
+              >Lihat di GitHub</span
+            >
+          </div>
+        </a>
+
+        <!-- Landing Page -->
+        <a
+          class="project-card fe"
+          href="https://github.com/restysetyaaa"
+          target="_blank"
+        >
+          <div class="project-top">
+            <span class="project-type">UI/UX</span
+            ><span class="project-year">2025</span>
+          </div>
+          <div class="project-name">Landing Page – Bootcamp E-code × HIMIT</div>
+          <p class="project-desc">
+            Desain UI/UX di Figma dan implementasi landing page responsif
+            menggunakan HTML, CSS, dan Tailwind CSS.
+          </p>
+          <div class="project-stack">
+            <span class="stack-tag">Figma</span
+            ><span class="stack-tag">Tailwind CSS</span
+            ><span class="stack-tag">HTML/CSS</span>
+          </div>
+          <div class="project-footer">
+            <span class="project-link-label"
+              ><svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                /></svg
+              >Lihat di GitHub</span
+            >
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- CONTACT -->
+    <section id="contact" class="fade-in">
+      <div class="section-label">// 04 contact</div>
+      <div class="contact-box">
+        <div class="contact-title">Mari terhubung 👋</div>
+        <p class="contact-desc">
+          Sedang mencari kesempatan Kerja Praktik / Magang periode Juni–Desember
+          2026.<br />Terbuka untuk posisi Data Engineer, Database Administrator,
+          atau Software QA.
+        </p>
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:restystudy@gmail.com">
+            <svg
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+              />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            restystudy@gmail.com
+          </a>
+          <a
+            class="contact-link"
+            href="https://github.com/restysetyaaa"
+            target="_blank"
+          >
+            <svg
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+              />
+            </svg>
+            github.com/restysetyaaa
+          </a>
+          <a class="contact-link" href="tel:089676269570">
+            <svg
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.23h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6.06 6.06l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+            089676269570
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Resty Setya Indrayani · D3 Teknik Informatika · PENS Surabaya
+    </footer>
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document
+        .querySelectorAll(".fade-in")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
